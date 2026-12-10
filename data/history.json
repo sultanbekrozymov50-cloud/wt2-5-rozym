@@ -1,0 +1,19 @@
+[
+  {
+    "id": "8b0245e3-2184-457e-adcb-796c1b841e4e",
+    "input": {
+      "basePrice": 555,
+      "quantity": 1,
+      "buyerType": "regular",
+      "daysBeforeEvent": 30
+    },
+    "result": {
+      "pricePerTicket": 495.34,
+      "discountsApplied": [
+        "Early Bird (-15%)"
+      ],
+      "total": 495.34
+    },
+    "createdAt": "2026-12-10T19:14:11.983Z"
+  }
+]
