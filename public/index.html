@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Ticketing Calculator</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main>
+        <h1>Ticket Price Calculator</h1>
+        <!-- ERRORS -->
+        <form action="/calculate" method="POST">
+            <label>Base Price (KZT): 
+                <input type="number" name="basePrice" min="0" required>
+            </label>
+            <label>Quantity: 
+                <input type="number" name="quantity" min="1" step="1" required>
+            </label>
+            <label>Buyer Type: 
+                <select name="buyerType">
+                    <option value="regular">Regular</option>
+                    <option value="student">Student (-20%)</option>
+                    <option value="senior">Senior (-30%)</option>
+                </select>
+            </label>
+            <label>Days before event (Early Bird if >= 30): 
+                <input type="number" name="daysBeforeEvent" min="0" step="1" required>
+            </label>
+            <button type="submit">Calculate</button>
+        </form>
+    </main>
+    <!-- ОБЯЗАТЕЛЬНО ПОСТАВЬ СВОЙ ID НИЖЕ -->
+    <footer>Sultanbek Rozym, ID: 254745</footer>
+</body>
+</html>
