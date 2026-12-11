@@ -9,7 +9,6 @@ const PORT = process.env.PORT || 3000;
 
 const server = http.createServer(async (req, res) => {
     const start = Date.now();
-    // Логирование после завершения ответа
     res.on('finish', () => {
         console.log(`${new Date().toISOString()} ${req.method} ${req.url} ${res.statusCode} ${Date.now() - start}ms`);
     });
@@ -18,7 +17,6 @@ const server = http.createServer(async (req, res) => {
         const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
         const path = url.pathname;
 
-        // Отдача статики
         if (req.method === 'GET' && path === '/') {
             const html = await fs.readFile('./public/index.html', 'utf-8');
             return sendHtml(res, 200, html);
@@ -29,11 +27,9 @@ const server = http.createServer(async (req, res) => {
             return res.end(css);
         }
         if (req.method === 'GET' && path === '/about') {
-            // ОБЯЗАТЕЛЬНО ВПИШИ СВОЙ ID НИЖЕ:
             return sendHtml(res, 200, `<h1>About</h1><p>Name: Sultanbek Rozym</p><p>ID: [ТВОЙ СТУДЕНЧЕСКИЙ ID]</p><p>Variant 5: Event Ticketing</p>`);
         }
         
-        // Обработка логики калькулятора (HTML-форма и JSON API)
         if (path === '/calculate' || path === '/api/calculate') {
             if (req.method !== (path === '/calculate' ? 'POST' : 'GET')) {
                 res.writeHead(405, { 'Allow': path === '/calculate' ? 'POST' : 'GET' });
@@ -90,7 +86,6 @@ const server = http.createServer(async (req, res) => {
             }
         }
 
-        // История расчетов
         if (path === '/api/history') {
             if (req.method === 'GET') {
                 const limit = Number(url.searchParams.get('limit') || 20);
@@ -107,7 +102,6 @@ const server = http.createServer(async (req, res) => {
             return res.end();
         }
 
-        // 404 Not Found
         if (path.startsWith('/api/')) return sendJson(res, 404, { error: 'Not found' });
         return sendHtml(res, 404, '<h1>404 Not Found</h1>');
 
