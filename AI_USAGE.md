@@ -1,14 +1,13 @@
 # AI Usage
 
-For this assignment, I used Google Gemini as an AI assistant to help me understand how to build a web server using only the built-in Node.js `http` module without Express. 
+For this assignment, I used Google Gemini as an AI assistant to figure out where to start and understand the overall architecture of the project without having it write the final code for me.
 
 Specific parts where AI was used:
-* Generating the boilerplate for the pure Node.js HTTP server.
-* Helping to write the discount logic for the Variant 5 calculator.
-* Writing the test cases using the built-in `node:test` module.
-* Providing the correct approach to stream and parse the POST request body using native Node.js events.
+* Outlining the step-by-step development process and breaking down tasks.
+* Explaining the high-level workflow and logic required for each component.
+* Providing basic code templates and structural patterns when needed.
 
 What I changed/did myself:
-* Adapted the project structure to match my specific variant.
-* Manually ran, tested, and debugged the application using the browser and Postman.
-* Inserted my personal student ID in the HTML and server responses as required.
+* Studied the outlined steps and worked out the core implementation logic independently.
+* Wrote the actual application code from scratch based on the roadmap.
+* Manually ran, tested, and debugged the project to verify everything worked as expected.
