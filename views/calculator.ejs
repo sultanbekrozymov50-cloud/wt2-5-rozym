@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+<section class="card">
+    <h1>Ticket price calculator</h1>
+    <% if (formError) { %>
+        <p class="form-error" role="alert"><%= formError %></p>
+    <% } %>
+    <form method="get" action="/calculator" novalidate>
+        <div class="form-grid">
+            <div>
+                <label for="basePrice">Base price (KZT)
+                    <input id="basePrice" name="basePrice" type="number" required min="0" step="0.01" value="<%= values.basePrice ?? '' %>" aria-invalid="<%= errors.basePrice ? 'true' : 'false' %>" aria-describedby="basePrice-error">
+                </label>
+                <p class="field-error" id="basePrice-error"><%= errors.basePrice || '' %></p>
+            </div>
+            <div>
+                <label for="quantity">Quantity
+                    <input id="quantity" name="quantity" type="number" required min="1" step="1" value="<%= values.quantity ?? '' %>" aria-invalid="<%= errors.quantity ? 'true' : 'false' %>" aria-describedby="quantity-error">
+                </label>
+                <p class="field-error" id="quantity-error"><%= errors.quantity || '' %></p>
+            </div>
+            <div>
+                <label for="buyerType">Buyer type
+                    <select id="buyerType" name="buyerType" required aria-invalid="<%= errors.buyerType ? 'true' : 'false' %>" aria-describedby="buyerType-error">
+                        <option value="regular" <%= values.buyerType === 'regular' ? 'selected' : '' %>>Regular</option>
+                        <option value="student" <%= values.buyerType === 'student' ? 'selected' : '' %>>Student (-20%)</option>
+                        <option value="senior" <%= values.buyerType === 'senior' ? 'selected' : '' %>>Senior (-30%)</option>
+                    </select>
+                </label>
+                <p class="field-error" id="buyerType-error"><%= errors.buyerType || '' %></p>
+            </div>
+            <div>
+                <label for="daysBeforeEvent">Days before the event (early bird from 30)
+                    <input id="daysBeforeEvent" name="daysBeforeEvent" type="number" required min="0" step="1" value="<%= values.daysBeforeEvent ?? '' %>" aria-invalid="<%= errors.daysBeforeEvent ? 'true' : 'false' %>" aria-describedby="daysBeforeEvent-error">
+                </label>
+                <p class="field-error" id="daysBeforeEvent-error"><%= errors.daysBeforeEvent || '' %></p>
+            </div>
+        </div>
+        <div class="actions">
+            <button type="submit">Calculate</button>
+            <a class="button secondary" href="/calculator">Reset</a>
+        </div>
+    </form>
+</section>
+<% if (locals.outcome) { %>
+    <section class="card result" aria-live="polite">
+        <h2>Result</h2>
+        <p><strong>Price per ticket:</strong> <%= outcome.result.pricePerTicket %> KZT</p>
+        <p><strong>Total:</strong> <%= outcome.result.total %> KZT</p>
+        <p><strong>Discounts applied:</strong> <%= outcome.result.discountsApplied.join(', ') %></p>
+    </section>
+<% } %>
+<%- include('partials/footer') %>
