@@ -1,0 +1,67 @@
+<%- include('../partials/header') %>
+<%
+    const editing = Boolean(locals.item);
+    const action = editing ? '/events/' + item.id : '/events';
+%>
+<section class="card">
+    <h1><%= editing ? 'Edit event' : 'New event' %></h1>
+    <% if (formError) { %>
+        <p class="form-error" role="alert"><%= formError %></p>
+    <% } %>
+    <form method="post" action="<%= action %>" novalidate>
+        <div class="form-grid">
+            <div class="wide">
+                <label for="title">Title
+                    <input id="title" name="title" type="text" required minlength="2" maxlength="200" value="<%= values.title || '' %>" aria-invalid="<%= errors.title ? 'true' : 'false' %>" aria-describedby="title-error">
+                </label>
+                <p class="field-error" id="title-error"><%= errors.title || '' %></p>
+            </div>
+            <div>
+                <label for="category">Category
+                    <select id="category" name="category" required aria-invalid="<%= errors.category ? 'true' : 'false' %>" aria-describedby="category-error">
+                        <option value="">Select a category</option>
+                        <% categories.forEach((category) => { %>
+                            <option value="<%= category %>" <%= values.category === category ? 'selected' : '' %>><%= category %></option>
+                        <% }) %>
+                    </select>
+                </label>
+                <p class="field-error" id="category-error"><%= errors.category || '' %></p>
+            </div>
+            <div>
+                <label for="startsAt">Start date and time
+                    <input id="startsAt" name="startsAt" type="datetime-local" required <% if (!editing) { %>min="<%= toInputDateTime(new Date()) %>"<% } %> value="<%= values.startsAt || '' %>" aria-invalid="<%= errors.startsAt ? 'true' : 'false' %>" aria-describedby="startsAt-error">
+                </label>
+                <p class="field-error" id="startsAt-error"><%= errors.startsAt || '' %></p>
+            </div>
+            <div>
+                <label for="city">City
+                    <input id="city" name="city" type="text" required minlength="2" maxlength="100" value="<%= values.city || '' %>" aria-invalid="<%= errors.city ? 'true' : 'false' %>" aria-describedby="city-error">
+                </label>
+                <p class="field-error" id="city-error"><%= errors.city || '' %></p>
+            </div>
+            <div>
+                <label for="venue">Venue
+                    <input id="venue" name="venue" type="text" required minlength="2" maxlength="150" value="<%= values.venue || '' %>" aria-invalid="<%= errors.venue ? 'true' : 'false' %>" aria-describedby="venue-error">
+                </label>
+                <p class="field-error" id="venue-error"><%= errors.venue || '' %></p>
+            </div>
+            <div>
+                <label for="price">Price (KZT)
+                    <input id="price" name="price" type="number" required min="0" max="10000000" step="0.01" value="<%= values.price ?? '' %>" aria-invalid="<%= errors.price ? 'true' : 'false' %>" aria-describedby="price-error">
+                </label>
+                <p class="field-error" id="price-error"><%= errors.price || '' %></p>
+            </div>
+            <div>
+                <label for="capacity">Capacity
+                    <input id="capacity" name="capacity" type="number" required min="1" max="1000000" step="1" value="<%= values.capacity ?? '' %>" aria-invalid="<%= errors.capacity ? 'true' : 'false' %>" aria-describedby="capacity-error">
+                </label>
+                <p class="field-error" id="capacity-error"><%= errors.capacity || '' %></p>
+            </div>
+        </div>
+        <div class="actions">
+            <button type="submit"><%= editing ? 'Save changes' : 'Create event' %></button>
+            <a class="button secondary" href="<%= editing ? '/events/' + item.id : '/events' %>">Cancel</a>
+        </div>
+    </form>
+</section>
+<%- include('../partials/footer') %>

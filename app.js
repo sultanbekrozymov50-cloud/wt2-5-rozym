@@ -1,6 +1,7 @@
 const path = require('path');
 const express = require('express');
 const config = require('./config');
+const { CATEGORIES } = require('./schemas/events.schema');
 const viewHelpers = require('./utils/view-helpers');
 const locals = require('./middlewares/locals');
 const logger = require('./middlewares/logger');
@@ -17,6 +18,7 @@ app.set('views', path.join(__dirname, 'views'));
 app.disable('x-powered-by');
 
 app.locals.student = config.student;
+app.locals.categories = CATEGORIES;
 Object.assign(app.locals, viewHelpers);
 
 app.use(express.urlencoded({ extended: false, limit: config.bodyLimit }));

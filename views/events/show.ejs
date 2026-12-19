@@ -1,0 +1,23 @@
+<%- include('../partials/header') %>
+<section class="card">
+    <h1><%= item.title %></h1>
+    <p><span class="badge"><%= item.category %></span></p>
+    <dl class="details">
+        <dt>Starts at</dt><dd><%= formatDate(item.startsAt) %></dd>
+        <dt>City</dt><dd><%= item.city %></dd>
+        <dt>Venue</dt><dd><%= item.venue %></dd>
+        <dt>Price</dt><dd><%= formatPrice(item.price) %></dd>
+        <dt>Capacity</dt><dd><%= item.capacity %></dd>
+        <dt>Created</dt><dd><%= formatDate(item.createdAt) %></dd>
+        <dt>Updated</dt><dd><%= formatDate(item.updatedAt) %></dd>
+    </dl>
+    <div class="actions">
+        <a class="button" href="/events/<%= item.id %>/edit">Edit</a>
+        <form method="post" action="/events/<%= item.id %>/delete" data-confirm="Delete this event?">
+            <button class="danger" type="submit">Delete</button>
+        </form>
+        <a class="button secondary" href="/events">Back to list</a>
+        <a class="button secondary" href="/api/events/<%= item.id %>">JSON</a>
+    </div>
+</section>
+<%- include('../partials/footer') %>

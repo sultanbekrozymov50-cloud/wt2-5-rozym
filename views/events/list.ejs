@@ -1,0 +1,73 @@
+<%- include('../partials/header') %>
+<%
+    const sortLabels = { title: 'Title', startsAt: 'Date', price: 'Price', city: 'City', capacity: 'Capacity' };
+%>
+<section class="card">
+    <div class="toolbar">
+        <h1>Events</h1>
+        <a class="button" href="/events/new">New event</a>
+    </div>
+    <form class="filters" method="get" action="/events">
+        <label for="q">Search
+            <input id="q" name="q" type="search" maxlength="100" placeholder="Title, city or venue" value="<%= filters.q %>">
+        </label>
+        <label for="category">Category
+            <select id="category" name="category">
+                <option value="">All categories</option>
+                <% categories.forEach((category) => { %>
+                    <option value="<%= category %>" <%= filters.category === category ? 'selected' : '' %>><%= category %></option>
+                <% }) %>
+            </select>
+        </label>
+        <label for="sort">Sort by
+            <select id="sort" name="sort">
+                <% sortFields.forEach((field) => { %>
+                    <option value="<%= field %>" <%= filters.sort === field ? 'selected' : '' %>><%= sortLabels[field] %></option>
+                <% }) %>
+            </select>
+        </label>
+        <label for="order">Order
+            <select id="order" name="order">
+                <% orders.forEach((order) => { %>
+                    <option value="<%= order %>" <%= filters.order === order ? 'selected' : '' %>><%= order === 'asc' ? 'Ascending' : 'Descending' %></option>
+                <% }) %>
+            </select>
+        </label>
+        <div class="actions">
+            <button type="submit">Apply</button>
+            <a class="button secondary" href="/events">Reset</a>
+        </div>
+    </form>
+</section>
+<section class="card">
+    <p><%= events.length %> events found</p>
+    <% if (events.length === 0) { %>
+        <p>No events match the selected filters.</p>
+    <% } else { %>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Title</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">Place</th>
+                        <th scope="col">Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% events.forEach((event) => { %>
+                        <tr>
+                            <td><a href="/events/<%= event.id %>"><%= event.title %></a></td>
+                            <td><span class="badge"><%= event.category %></span></td>
+                            <td><%= formatDate(event.startsAt) %></td>
+                            <td><%= event.city %>, <%= event.venue %></td>
+                            <td><%= formatPrice(event.price) %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    <% } %>
+</section>
+<%- include('../partials/footer') %>
