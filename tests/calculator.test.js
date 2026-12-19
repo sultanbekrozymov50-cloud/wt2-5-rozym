@@ -4,7 +4,7 @@ const { calculateTicketPrice } = require('../lib/calculator');
 
 test('1. Обычный билет (без скидок) + сбор 5%', () => {
     const res = calculateTicketPrice({ basePrice: 1000, quantity: 1, buyerType: 'regular', daysBeforeEvent: 10 });
-    // 1000 + 5% = 1050
+
     assert.strictEqual(res.pricePerTicket, 1050);
     assert.deepStrictEqual(res.discountsApplied, ['None']);
 });
@@ -26,7 +26,7 @@ test('4. Раннее бронирование (ровно 30 дней) (-15%)',
 
 test('5. Группа (ровно 10 билетов) (-10%)', () => {
     const res = calculateTicketPrice({ basePrice: 1000, quantity: 10, buyerType: 'regular', daysBeforeEvent: 10 });
-    assert.strictEqual(res.total, 9450); // (10000 - 1000) * 1.05 = 9450
+    assert.strictEqual(res.total, 9450);
 });
 
 test('6. Максимальная скидка (Студент -20%, Early -15%, Group -10% = 45%)', () => {
