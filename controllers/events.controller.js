@@ -2,19 +2,31 @@ const eventsService = require('../services/events.service');
 const { SORT_FIELDS, ORDERS } = require('../schemas/events.schema');
 const { toInputDateTime } = require('../utils/view-helpers');
 
+const PAGE_SIZES = [6, 12, 24, 48];
+
 function filtersFrom(valid) {
     return {
         q: valid.q || '',
         category: valid.category || '',
         sort: valid.sort || 'startsAt',
-        order: valid.order || 'asc'
+        order: valid.order || 'asc',
+        limit: valid.limit || eventsService.DEFAULT_LIMIT
     };
 }
 
 async function index(req, res) {
     const filters = filtersFrom(req.valid);
     const events = await eventsService.list(filters);
-    res.render('events/list', { title: 'Events', events, filters, sortFields: SORT_FIELDS, orders: ORDERS });
+    const pagination = eventsService.paginate(events, req.valid.page, filters.limit);
+    res.render('events/list', {
+        title: 'Events',
+        events: pagination.items,
+        pagination,
+        filters,
+        sortFields: SORT_FIELDS,
+        orders: ORDERS,
+        pageSizes: PAGE_SIZES
+    });
 }
 
 function newForm(req, res) {

@@ -2,6 +2,8 @@ const crypto = require('crypto');
 const repository = require('../models/events.repository');
 const { HttpError } = require('../utils/http-error');
 
+const DEFAULT_LIMIT = 6;
+
 function normalize(text) {
     return String(text).trim().toLowerCase();
 }
@@ -30,6 +32,14 @@ async function list(filters = {}) {
         .filter((event) => !q || matchesQuery(event, q))
         .filter((event) => !category || event.category === category)
         .sort(comparator(sort, order));
+}
+
+function paginate(items, page = 1, limit = DEFAULT_LIMIT) {
+    const total = items.length;
+    const pages = Math.max(1, Math.ceil(total / limit));
+    const current = Math.min(page, pages);
+    const start = (current - 1) * limit;
+    return { items: items.slice(start, start + limit), total, page: current, pages, limit };
 }
 
 async function getById(id) {
@@ -80,4 +90,4 @@ async function remove(id) {
     await repository.remove(id);
 }
 
-module.exports = { list, getById, create, update, remove };
+module.exports = { list, paginate, getById, create, update, remove, DEFAULT_LIMIT };

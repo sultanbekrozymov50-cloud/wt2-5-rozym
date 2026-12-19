@@ -33,6 +33,13 @@
                 <% }) %>
             </select>
         </label>
+        <label for="limit">Per page
+            <select id="limit" name="limit">
+                <% pageSizes.forEach((size) => { %>
+                    <option value="<%= size %>" <%= filters.limit === size ? 'selected' : '' %>><%= size %></option>
+                <% }) %>
+            </select>
+        </label>
         <div class="actions">
             <button type="submit">Apply</button>
             <a class="button secondary" href="/events">Reset</a>
@@ -40,7 +47,7 @@
     </form>
 </section>
 <section class="card">
-    <p><%= events.length %> events found</p>
+    <p><%= pagination.total %> events found, page <%= pagination.page %> of <%= pagination.pages %></p>
     <% if (events.length === 0) { %>
         <p>No events match the selected filters.</p>
     <% } else { %>
@@ -69,5 +76,18 @@
             </table>
         </div>
     <% } %>
+    <nav class="pagination" aria-label="Pagination">
+        <% if (pagination.page > 1) { %>
+            <a href="/events?<%= buildQuery({ ...filters, page: pagination.page - 1 }) %>" rel="prev">Previous</a>
+        <% } else { %>
+            <span class="disabled">Previous</span>
+        <% } %>
+        <span>Page <%= pagination.page %> / <%= pagination.pages %></span>
+        <% if (pagination.page < pagination.pages) { %>
+            <a href="/events?<%= buildQuery({ ...filters, page: pagination.page + 1 }) %>" rel="next">Next</a>
+        <% } else { %>
+            <span class="disabled">Next</span>
+        <% } %>
+    </nav>
 </section>
 <%- include('../partials/footer') %>

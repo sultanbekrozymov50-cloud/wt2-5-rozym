@@ -16,4 +16,12 @@ function toInputDateTime(iso) {
     return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
-module.exports = { formatDate, formatPrice, toInputDateTime };
+function buildQuery(params) {
+    const query = new URLSearchParams();
+    for (const [key, value] of Object.entries(params)) {
+        if (value !== undefined && value !== null && value !== '') query.set(key, value);
+    }
+    return query.toString();
+}
+
+module.exports = { formatDate, formatPrice, toInputDateTime, buildQuery };

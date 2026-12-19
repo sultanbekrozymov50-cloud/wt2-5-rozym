@@ -18,7 +18,9 @@ const listQuerySchema = {
     q: { label: 'Search text', type: 'string', max: 100 },
     category: { label: 'Category', type: 'enum', values: CATEGORIES },
     sort: { label: 'Sort field', type: 'enum', values: SORT_FIELDS },
-    order: { label: 'Sort order', type: 'enum', values: ORDERS }
+    order: { label: 'Sort order', type: 'enum', values: ORDERS },
+    page: { label: 'Page', type: 'integer', min: 1, max: 100000 },
+    limit: { label: 'Page size', type: 'integer', min: 1, max: 50 }
 };
 
 module.exports = { CATEGORIES, SORT_FIELDS, ORDERS, eventSchema, listQuerySchema };
