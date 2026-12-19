@@ -7,6 +7,8 @@ const logger = require('./middlewares/logger');
 const notFound = require('./middlewares/not-found');
 const errorHandler = require('./middlewares/error-handler');
 const pagesRoutes = require('./routes/pages.routes');
+const eventsRoutes = require('./routes/events.routes');
+const apiRoutes = require('./routes/api.routes');
 
 const app = express();
 
@@ -24,6 +26,8 @@ app.use(locals);
 app.use(logger);
 
 app.use('/', pagesRoutes);
+app.use('/events', eventsRoutes);
+app.use('/api', apiRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
