@@ -1,0 +1,17 @@
+<%- include('partials/header', { title: status + ' ' + (status === 404 ? 'Not found' : 'Error') }) %>
+<section class="card">
+    <h1><%= status %></h1>
+    <p><%= message %></p>
+    <% if (fields && Object.keys(fields).length > 0) { %>
+        <ul>
+            <% Object.values(fields).forEach((text) => { %>
+                <li><%= text %></li>
+            <% }) %>
+        </ul>
+    <% } %>
+    <div class="actions">
+        <a class="button" href="/">Back to home</a>
+        <a class="button secondary" href="/events">All events</a>
+    </div>
+</section>
+<%- include('partials/footer') %>
